@@ -481,6 +481,20 @@ body #dots{pointer-events:none}body #dots button{pointer-events:auto}body #mp .a
 .k10 #st .slot2 p,.k1 #st .slot p{margin-inline:auto;max-width:none}
 .k1 #st .pc i{rotate:x 80deg;width:470px;bottom:4px}.k1 #st .pc i+i{width:320px}.k1 .slot{margin-top:62px}
 @media(max-width:760px){.k6 #st p{font-size:14px;white-space:normal}.k6 #st .on p{height:auto}.k8 .bw8.l2{letter-spacing:.12em;padding-left:.12em}.k1 .slot{margin-top:48px}.k1 #st .pc i{max-width:92%}.k1 #st .slot p,.k10 #st .slot2 p{font-size:15px;max-width:34ch}}
+#top.hold #name,#top.hold .role,#top.hold .poly,#top.hold #hero .row{opacity:0}
+/* laptops and larger screens: everything two steps bigger, only the name keeps its size */
+@media(min-width:1200px){
+:root{--big:1.14}
+html{scroll-padding-top:74px!important}
+body .wrap{max-width:1283px}
+body header .wrap>*{zoom:var(--big)}body header .wrap{min-height:66px}
+body #top .role,body #top .poly,body #top .row{zoom:var(--big)}
+body main .wrap>section:not(#top):not(#ask){zoom:var(--big)}
+body footer>*{zoom:var(--big)}body #cd{width:calc(100vw/1.14)!important}
+#ask.nw .hl{font-size:clamp(24px,2.2vw,31px)!important;margin-bottom:26px}#ask #st{width:min(1140px,100%);height:592px}#ask #st h3{font-size:44px}#ask #st p{font-size:18.5px;line-height:28px}#ask #st button{font-size:17px;min-height:50px;padding:0 16px}#ask #st .tb button{min-width:73px}
+#ya .lb{zoom:var(--big)}
+#ya .wn{zoom:var(--big);height:min(500px,calc((100dvh - 96px)/1.14 - var(--pb)))}#ya.full .wn{height:auto}
+}
 </style>
 <script>
 {
@@ -491,6 +505,8 @@ const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion: 
 {const c=$('#hs'),k=c.getContext('2d'),box=$('#hero');let w=0,h=0;const paint=()=>{const d=Math.min(devicePixelRatio||1,2);w=c.offsetWidth;h=c.offsetHeight;c.width=w*d;c.height=h*d;k.setTransform(d,0,0,d,0,0);const ex=box.offsetWidth/2+20,ey=box.offsetHeight/2,cy=h/2;for(let i=0;i<w*h/2300;i++){const x=rnd()*w,y=rnd()*h,z=rnd(),q=Math.min(1,Math.max(.25,(Math.hypot((x-w/2)/ex,(y-cy)/ey)-.75)*2.2)),e=rnd();k.fillStyle=`rgba(${e<.75?'225,235,255':e<.9?'160,205,255':'190,175,255'},${(.28+.55*z*z)*q})`;k.beginPath();k.arc(x,y,.45+.6*z*z,0,7);k.fill()}};let o=0;new ResizeObserver(()=>{if(c.offsetWidth!==o){o=c.offsetWidth;paint()}}).observe(c)}
 const place=()=>{const r=nm.getBoundingClientRect(),t=top_.getBoundingClientRect(),y=nm.offsetHeight;let o=0,e=nm;while(e&&e!==top_){o+=e.offsetTop;e=e.offsetParent}top_.style.setProperty('--mid',o+y*.54+'px');top_.style.setProperty('--base',o+y*.90+'px')};addEventListener('resize',place);
 const play=()=>{place();top_.dataset.i=2;top_.classList.remove('go');void top_.offsetWidth;top_.classList.add('go')};
+/* Home, or the name in the menu bar: go up, then play the opening again */
+let homeT=0;document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#top"]');if(!a||still||e.ctrlKey||e.metaKey||e.shiftKey)return;clearInterval(homeT);top_.classList.remove('go');top_.classList.add('hold');const t0=performance.now();homeT=setInterval(()=>{if(scrollY<6||performance.now()-t0>2500){clearInterval(homeT);top_.classList.remove('hold');play()}},40)});
 document.fonts.load('400 100px "Name"','Yoha').then(()=>document.fonts.ready).then(play);
 const sc=()=>{$('header').classList.toggle('dn',scrollY>40);0};addEventListener('scroll',sc,{passive:true});sc();
 /* typing box */
